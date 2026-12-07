@@ -1,0 +1,6 @@
+{
+  "name": "ELcatering — Katalog Menu & Pemesanan (@Tumpengminisolo)",
+  "description": "Katalog menu digital & pemesanan katering Tumpeng Hias, Bento Karakter, Paket Tradisional (Nasi Kuning, Gudangan, Liwetan), dan Nasi Box Ekonomis di Solo & Sukoharjo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
