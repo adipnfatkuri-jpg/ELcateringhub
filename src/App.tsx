@@ -11,6 +11,7 @@ import { ProductCard } from './components/ProductCard';
 import { ConfiguratorModal } from './components/ConfiguratorModal';
 import { SmartCartDrawer } from './components/SmartCartDrawer';
 import { SnackBoxBuilder } from './components/SnackBoxBuilder';
+import { MenuListOverview } from './components/MenuListOverview';
 import {
   Search,
   ShoppingBag,
@@ -429,12 +430,20 @@ export default function App() {
                   Tumpeng Hias, Bento Karakter &amp; Paket Tradisional autentik untuk momen istimewa.
                 </p>
 
-                <div className="pt-0.5 flex flex-wrap items-center gap-2.5 sm:gap-3">
+                <div className="pt-0.5 flex flex-wrap items-center gap-2 sm:gap-3">
+                  <a
+                    href="#daftar-menu-list"
+                    className="inline-flex items-center gap-1.5 rounded-xl bg-white/15 hover:bg-white/20 px-3.5 sm:px-4 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-[#FAF7F2] border border-[#D49B27]/40 transition-all active:scale-[0.98]"
+                  >
+                    <span>Daftar Menu (List)</span>
+                    <ArrowDown className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-[#F3C35F]" aria-hidden="true" />
+                  </a>
+
                   <a
                     href="#katalog-menu"
                     className="inline-flex items-center gap-1.5 rounded-xl bg-[#D92B1C] hover:bg-[#B82215] px-3.5 sm:px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold text-white shadow-lg shadow-black/25 border border-white/10 transition-all active:scale-[0.98]"
                   >
-                    <span>Jelajahi Menu</span>
+                    <span>Mulai Pemesanan</span>
                     <ArrowDown className="h-3.5 w-3.5 sm:h-4 sm:w-4" aria-hidden="true" />
                   </a>
 
@@ -504,7 +513,17 @@ export default function App() {
           </div>
         </section>
 
-        {/* 2. Two-Layer Filter System (Immediately visible on first mobile screen) */}
+        {/* 2A. Daftar Menu Lengkap (Mode List) Sebelum Masuk ke Pemesanan */}
+        <MenuListOverview
+          onSelectProduct={(product) => setActiveProductForModal(product)}
+          onJumpToSnackBuilder={() => {
+            handleCategoryChange('snack');
+            const el = document.getElementById('katalog-menu');
+            el?.scrollIntoView({ behavior: 'smooth' });
+          }}
+        />
+
+        {/* 2B. Two-Layer Filter System (Area Katalog & Pemesanan) */}
         <section
           id="katalog-menu"
           aria-label="Filter Menu Katering"
@@ -514,7 +533,7 @@ export default function App() {
           <div className="space-y-2">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-display text-lg sm:text-xl font-bold text-[#4A3B2C]">
-                Pilih Kategori Menu
+                Katalog Visual &amp; Pemesanan Menu
               </h2>
               <span className="text-xs font-semibold text-[#4A3B2C]/65">
                 {selectedCategory === 'snack'
